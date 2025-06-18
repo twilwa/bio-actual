@@ -5,9 +5,16 @@ import { useQuery } from "@tanstack/react-query";
 import { Lightbulb, Code, Wallet, Expand } from "lucide-react";
 import type { KnowledgeItem } from "@shared/schema";
 
-function formatTimeAgo(date: Date): string {
+function formatTimeAgo(date: Date | string | null | undefined): string {
+  if (!date) return 'Unknown';
+  
+  const dateObj = typeof date === 'string' ? new Date(date) : date;
+  if (!(dateObj instanceof Date) || isNaN(dateObj.getTime())) {
+    return 'Unknown';
+  }
+  
   const now = new Date();
-  const diff = now.getTime() - date.getTime();
+  const diff = now.getTime() - dateObj.getTime();
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
   
   if (days === 0) return 'Today';
