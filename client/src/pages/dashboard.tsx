@@ -1,32 +1,31 @@
-import { Header } from "@/components/header";
+import { CyberpunkBackground, MatrixRain } from "@/components/cyberpunk-background";
 import { ChatInterface } from "@/components/chat-interface";
-import { Sidebar } from "@/components/sidebar";
-import { KnowledgeExplorer } from "@/components/knowledge-explorer";
-import { PaymentSection } from "@/components/payment-section";
-import { Footer } from "@/components/footer";
+import { CyberHeader } from "@/components/cyber-header";
+import { DataStream } from "@/components/data-stream";
 
 export default function Dashboard() {
   return (
-    <div className="min-h-screen bg-slate-50">
-      <Header />
+    <div className="min-h-screen relative overflow-hidden">
+      <CyberpunkBackground />
+      <MatrixRain />
       
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2">
-            <ChatInterface />
+      <div className="relative z-10">
+        <CyberHeader />
+        
+        <main className="container mx-auto px-4 py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            {/* Main chat terminal */}
+            <div className="lg:col-span-3">
+              <ChatInterface />
+            </div>
+            
+            {/* Data stream sidebar */}
+            <div className="lg:col-span-1">
+              <DataStream />
+            </div>
           </div>
-          <div>
-            <Sidebar />
-          </div>
-        </div>
-
-        <div className="mt-12 space-y-8">
-          <KnowledgeExplorer />
-          <PaymentSection />
-        </div>
-      </main>
-
-      <Footer />
+        </main>
+      </div>
     </div>
   );
 }
