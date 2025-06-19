@@ -1,46 +1,50 @@
 import { useEffect, useRef } from "react";
-import * as THREE from "three";
-import VANTA from "vanta";
 
 export function CyberpunkBackground() {
-  const vantaRef = useRef<HTMLDivElement>(null);
-  const vantaEffect = useRef<any>(null);
-
-  useEffect(() => {
-    if (!vantaRef.current) return;
-
-    vantaEffect.current = VANTA.NET({
-      el: vantaRef.current,
-      THREE: THREE,
-      mouseControls: true,
-      touchControls: true,
-      gyroControls: false,
-      minHeight: 200.00,
-      minWidth: 200.00,
-      scale: 1.00,
-      scaleMobile: 1.00,
-      color: 0x00ff41,
-      backgroundColor: 0x0a0a0f,
-      points: 20.00,
-      maxDistance: 25.00,
-      spacing: 18.00
-    });
-
-    return () => {
-      if (vantaEffect.current) {
-        vantaEffect.current.destroy();
-      }
-    };
-  }, []);
-
   return (
-    <div 
-      ref={vantaRef}
-      className="fixed inset-0 z-0"
-      style={{ 
-        background: 'radial-gradient(ellipse at center, #0a0a0f 0%, #000000 100%)' 
-      }}
-    />
+    <div className="fixed inset-0 z-0">
+      {/* Animated gradient background */}
+      <div 
+        className="absolute inset-0"
+        style={{
+          background: `
+            radial-gradient(circle at 20% 80%, rgba(0, 255, 65, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 40% 40%, rgba(255, 0, 255, 0.05) 0%, transparent 50%),
+            linear-gradient(135deg, #0a0a0f 0%, #000000 100%)
+          `
+        }}
+      />
+      
+      {/* Animated grid overlay */}
+      <div 
+        className="absolute inset-0 opacity-20"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(0, 255, 65, 0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 255, 65, 0.1) 1px, transparent 1px)
+          `,
+          backgroundSize: '40px 40px',
+          animation: 'grid-move 20s linear infinite'
+        }}
+      />
+      
+      {/* Floating particles */}
+      <div className="absolute inset-0">
+        {Array.from({ length: 50 }, (_, i) => (
+          <div
+            key={i}
+            className="absolute w-1 h-1 bg-primary rounded-full opacity-30"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animation: `float ${3 + Math.random() * 4}s ease-in-out infinite`,
+              animationDelay: `${Math.random() * 2}s`
+            }}
+          />
+        ))}
+      </div>
+    </div>
   );
 }
 
